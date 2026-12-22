@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>首爾大學韓國語4 · Grammar 文法整理</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Noto Sans TC","Noto Sans KR",sans-serif;background:#fffefb;color:#27272a}
+.wrap{max-width:980px;margin:0 auto;padding:18px 16px 80px}.hero{background:#fff;border:1px solid #ede8df;border-radius:24px;padding:26px;box-shadow:0 10px 35px rgba(0,0,0,.05)}
+.badge{display:inline-block;background:#fdf0d5;color:#9a7a3f;border-radius:999px;padding:5px 12px;font-size:11px;letter-spacing:.08em}
+h1{font-size:clamp(30px,7vw,52px);margin:10px 0 4px;line-height:1.1}.kr{color:#5a8ab5;font-weight:700;font-size:20px}.sub{color:#71717a;line-height:1.7}
+input[type=search]{width:100%;padding:13px 16px;border:1px solid #e4dfd6;border-radius:999px;font-size:15px;margin:14px 0 6px;outline:none;background:#fff}
+.bar{height:10px;background:#f1eadc;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#d9a441}
+.lesson{background:#fff;border:1px solid #ede8df;border-radius:20px;padding:18px;margin-top:14px}.lesson.done{background:#fffbf0;border-color:#e8d9b5}
+.no{font-size:11px;color:#b08c4f;font-weight:800;letter-spacing:.1em}h2{margin:5px 0 12px;font-size:22px}
+.g{border-top:1px solid #f3efe6;padding:12px 0}.pat{display:inline-block;background:#eef5fc;color:#33658f;border-radius:10px;padding:5px 11px;font-weight:800;font-size:17px;word-break:keep-all}
+.exp{color:#52525b;line-height:1.75;margin:8px 0}.ex{background:#fffbf0;border-radius:12px;padding:11px 13px;line-height:1.7;word-break:keep-all}.ex b{font-size:17px}.ex span{color:#71717a}
+button{border:1px solid #e4dfd6;background:#fff;border-radius:999px;padding:7px 13px;cursor:pointer;margin-top:8px}
+label{font-size:13px;color:#71717a}input[type=checkbox]{width:18px;height:18px;vertical-align:-3px}
+.roma{color:#b08c4f;font-size:13px;letter-spacing:.02em;word-break:break-all;margin-top:2px}
+.note{background:#fffbf0;border:1px dashed #e4dfd6;border-radius:16px;padding:16px;color:#6b6e76;line-height:1.8;font-size:13px;margin-top:18px}
+</style></head><body><main class="wrap">
+<div class="hero"><span class="badge">SEOUL NATIONAL UNIVERSITY · 한국어 4</span>
+<h1>首爾大學韓國語4<br>Grammar 文法整理</h1><div class="kr">한국어 4 · 문법 정리</div>
+<p class="sub">第1至35課 · 跟書目錄排 · 中文譯名＋文法＋拼音＋朗讀<br>記住一句睇法：先睇藍色文法式，再睇例句點用。</p>
+<input type="search" id="q" placeholder="搜尋文法：싶습니다、려고、에서、感冒、電影…" oninput="filter()">
+<div class="bar"><i id="prog"></i></div><p class="sub" id="count"></p></div>
+<div id="list"></div>
+<div class="note">課名跟目錄第1至35課，中文係我譯嘅；文法解釋係重新寫嘅筆記，唔係照抄書原文。</div>
+</main><script>
+const L=[[1, "인류의 미래에 대해 생각해 본 적이 있어요? — 想過人類的未來嗎？", [["에 대해 / -아/어 본 적이 있다", "에 대해=關於；-아/어 본 적이 있다=曾經做過。", "인류의 미래에 대해 생각해 본 적이 있어요?", "想過人類的未來嗎？"]]], [2, "단군이 조선을 세웠어요 — 檀君建立了朝鮮", [["세우다", "建立國家／計劃，세웠어요=建立咗。", "단군이 조선을 세웠어요", "檀君建立了朝鮮"]]], [3, "우물 안의 개구리가 될 거예요 — 會變成井底之蛙", [["우물 안의 개구리 / -이/가 될 거예요", "成語井底之蛙；될 거예요=將會變成。", "우물 안의 개구리가 될 거예요", "會變成井底之蛙"]]], [4, "비 올 확률이 높지 않아요 — 下雨的機率不高", [["-(으)ㄹ 확률이 높다/낮다", "……嘅機率高／低。", "비 올 확률이 높지 않아요", "下雨的機率不高"]]], [5, "환경 문제에 관심이 많아요 — 對環境問題很有興趣", [["에 관심이 많다", "對……有興趣。", "환경 문제에 관심이 많아요", "對環境問題很有興趣"]]], [6, "일회용품의 사용을 줄입시다 — 減少使用即棄用品吧", [["-(으)ㅂ시다", "提議一齊做：……吧。일회용품=即棄用品。", "일회용품의 사용을 줄입시다", "減少使用即棄用品吧"]]], [7, "선봤다는 소문을 들었어 — 聽說去相親了", [["-다는 소문을 듣다", "聽講……嘅傳聞。선보다=相親。", "선봤다는 소문을 들었어", "聽說去相親了"]]], [8, "한국말을 잘한다면서 칭찬해요 — 一邊說我韓語好一邊稱讚我", [["-는다면서", "話……同時又……。칭찬하다=稱讚。", "한국말을 잘한다면서 칭찬해요", "一邊說我韓語好一邊稱讚我"]]], [9, "친한 친구도 가족처럼 생각해요 — 親近的朋友也當家人看", [["처럼", "好似……咁。가족처럼=好似家人咁。", "친한 친구도 가족처럼 생각해요", "親近的朋友也當家人看"]]], [10, "백성들의 도움으로 살아나곤 했대요 — 聽說靠百姓幫助活了下來", [["-곤 하다 / -대요", "-곤 하다=以前經常；-대요=聽講。", "백성들의 도움으로 살아나곤 했대요", "聽說靠百姓幫助活了下來"]]], [11, "지역에 따라 차이를 보였습니다 — 因地區而有差異", [["에 따라", "視乎……而唔同。", "지역에 따라 차이를 보였습니다", "因地區而有差異"]]], [12, "어떻게 생각하느냐에 따라 다르지 — 視乎怎樣想而不同", [["-느냐에 따라 다르다", "視乎……而唔同，前面用問句形。", "어떻게 생각하느냐에 따라 다르지", "視乎怎樣想而不同"]]], [13, "아빠가 밥을 해 준다고 놀려요 — 取笑爸爸做飯給我們吃", [["-아/어 준다고 놀리다", "因為為人做……而取笑。해 주다=為人做。", "아빠가 밥을 해 준다고 놀려요", "取笑爸爸做飯給我們吃"]]], [14, "한국어 가르치는 데에 더 몰두하게 돼요 — 變得更專注於教韓語", [["-는 데에 몰두하다 / -게 돼요", "專注於做……；-게 돼요=變得會。", "한국어 가르치는 데에 더 몰두하게 돼요", "變得更專注於教韓語"]]], [15, "약도 좋지만 쉬는 게 제일이야 — 藥雖好，休息最好", [["-지만 / -는 게 제일이다", "雖然……但係；-는 게 제일=做……最好。", "약도 좋지만 쉬는 게 제일이야", "藥雖好，休息最好"]]], [16, "미리 연락을 하면 달려가 발이 되겠습니다 — 事先聯絡，我就飛奔過去當你的腳", [["-면 되겠습니다 / 발이 되다", "如果……就得；발이 되다=代人跑腿。", "미리 연락을 하면 달려가 발이 되겠습니다", "事先聯絡，我就飛奔過去當你的腳"]]], [17, "설날은 큰 명절 중의 하나예요 — 春節是重要節日之一", [["중의 하나", "……之中嘅一個。설날=農曆新年。", "설날은 큰 명절 중의 하나예요", "春節是重要節日之一"]]], [18, "윷놀이는 아이나 어른 할 것 없이 다 좋아해요 — 擲柶遊戲不論小孩大人都喜歡", [["할 것 없이", "唔分……全部都。윷놀이=擲柶遊戲。", "윷놀이는 아이나 어른 할 것 없이 다 좋아해요", "擲柶遊戲不論小孩大人都喜歡"]]], [19, "마음만 먹으면 생명을 구할 수 있어요 — 只要下定決心就能救命", [["마음만 먹으면 / -을 수 있다", "只要下定決心；-을 수 있다=能夠。", "마음만 먹으면 생명을 구할 수 있어요", "只要下定決心就能救命"]]], [20, "누가 한잔 사겠다고 안 하나? — 誰說不請喝一杯？", [["-겠다고 하다", "話要……。사겠다고=話要請客。", "누가 한잔 사겠다고 안 하나?", "誰說不請喝一杯？"]]], [21, "어느 쪽이든 일장일단이 있을 거야 — 哪一邊都有利有弊", [["어느 쪽이든 / 일장일단", "無論邊邊；일장일단=有利有弊。", "어느 쪽이든 일장일단이 있을 거야", "哪一邊都有利有弊"]]], [22, "하고 있는 일이 적성에 안 맞아? — 現在的工作不合適嗎？", [["적성에 맞다/안 맞다", "合唔合適性。", "하고 있는 일이 적성에 안 맞아?", "現在的工作不合適嗎？"]]], [23, "인터넷은 정말 편리하구나 — 互聯網真的很方便啊", [["-구나", "感嘆：原來……啊！", "인터넷은 정말 편리하구나", "互聯網真的很方便啊"]]], [24, "아리랑 아리랑 아라리요 — 阿里郎，阿里郎，阿拉里喲", [["아리랑 / 민요", "韓國代表民謠《阿里郎》。", "아리랑 아리랑 아라리요", "阿里郎，阿里郎，阿拉里喲"]]], [25, "흥부와 놀부 — 興夫與孿夫", [["와/과 / 옛날이야기", "와/과=同；옛날이야기=民間故事。", "흥부와 놀부", "興夫與孿夫"]]], [26, "희생을 무릅쓰고 지도를 완성했어요 — 冒著犧牲完成了地圖", [["을 무릅쓰고", "冒住／不顧……都做。", "희생을 무릅쓰고 지도를 완성했어요", "冒著犧牲完成了地圖"]]], [27, "말이야말로 그 사람의 인격을 말해 줍니다 — 言語最能顯示一個人的人格", [["이야말로", "……先至係最……，強調。인격=人格。", "말이야말로 그 사람의 인격을 말해 줍니다", "言語最能顯示一個人的人格"]]], [28, "찬성하는 쪽이에요? 반대하는 쪽이에요? — 你是贊成派還是反對派？", [["-는 쪽", "……嗰派。찬성=贊成，반대=反對。", "찬성하는 쪽이에요? 반대하는 쪽이에요?", "你是贊成派還是反對派？"]]], [29, "인연이 있으면 언젠가 또 만나게 되겠지 — 有緣的話總有一天會再見", [["-게 되겠지 / 인연", "應該會……吧；인연=緣分。", "인연이 있으면 언젠가 또 만나게 되겠지", "有緣的話總有一天會再見"]]], [30, "서울은 한국 제일의 도시이다 — 首爾是韓國第一大城市", [["제일의 / 이다", "第一嘅；이다=書面體「是」。", "서울은 한국 제일의 도시이다", "首爾是韓國第一大城市"]]], [31, "다이어트가 유행처럼 퍼지고 있어요 — 減肥像潮流一樣流行開來", [["처럼 퍼지다 / -고 있다", "好似……咁散開；-고 있다=正在。", "다이어트가 유행처럼 퍼지고 있어요", "減肥像潮流一樣流行開來"]]], [32, "애완동물이 자식보다 낫다 — 寵物比子女好", [["보다 낫다", "比……好。애완동물=寵物。", "애완동물이 자식보다 낫다", "寵物比子女好"]]], [33, "시와 노래 — 詩與歌", [["시 / 노래", "시=詩，노래=歌。", "시와 노래", "詩與歌"]]], [34, "세대 차가 실감 나는구나 — 真切感受到代溝啊", [["실감 나다 / -는구나", "真切感受到；-는구나=感嘆。", "세대 차가 실감 나는구나", "真切感受到代溝啊"]]], [35, "유럽에 배낭여행 갔다 왔다면서? — 聽說你去歐洲背包旅行回來了？", [["-았다면서? / 배낭여행", "聽講做咗……係咪呀；배낭여행=背包旅行。", "유럽에 배낭여행 갔다 왔다면서?", "聽說你去歐洲背包旅行回來了？"]]]];
+
+function roma(t){
+ const I=['g','kk','n','d','tt','r','m','b','pp','s','ss','','j','jj','ch','k','t','p','h'];
+ const V=['a','ae','ya','yae','eo','e','yeo','ye','o','yo','u','yu','eu','ui','i','a','ae','ya','yae','eo','e','yeo','ye','o','yo','u','yu','eu','ui','i'];
+ const VV=['a','ae','ya','yae','eo','e','yeo','ye','o','wa','wae','oe','yo','u','wo','we','wi','yu','eu','ui','i'];
+ const F=['','k','k','k','n','n','n','t','l','k','m','l','l','l','p','l','m','p','p','t','t','ng','t','t','k','t','p','t'];
+ const FL=['','g','kk','gs','n','nj','nh','d','l','lg','lm','lb','ls','lt','lp','lh','m','b','bs','s','ss','ng','j','ch','k','t','p','h'];
+ let syl=[...t].map(c=>{let n=c.charCodeAt(0)-0xAC00;return (n>=0&&n<11172)?[Math.floor(n/588),Math.floor(n%588/28),n%28]:c});
+ let out='';
+ for(let i=0;i<syl.length;i++){let x=syl[i];
+  if(!Array.isArray(x)){out+=x;continue}
+  let ini=I[x[0]], fin=F[x[2]];
+  // 連音：尾音去下一個無聲母音節
+  if(x[2]&&x[2]!=21&&Array.isArray(syl[i+1])&&syl[i+1][0]==11){fin='';syl[i+1]=[0,syl[i+1][1],syl[i+1][2]];out+=ini+VV[x[1]]+FL[x[2]].replace(/^(.)/,'$1');continue}
+  if(x[0]==11&&i>0&&Array.isArray(syl[i-1]))ini='';
+  out+=ini+VV[x[1]]+fin;
+ }
+ return out.replace(/\s+/g,' ').trim();
+}
+function speak(t){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.85;speechSynthesis.speak(u)}
+function done(){try{return JSON.parse(localStorage.getItem('snu4g2')||'[]')}catch(e){return[]}}
+function render(){let d=done();document.getElementById('list').innerHTML=L.map(l=>`<section class="lesson ${d.includes(l[0])?'done':''}" data-s="${JSON.stringify(l).toLowerCase().replace(/"/g,'')}">
+<div class="no">第 ${l[0]} 課 · ${l[0]}과</div><h2>${l[1]}</h2>
+${l[2].map(g=>`<div class="g"><span class="pat">${g[0]}</span><div class="roma">${roma(g[0])}</div><p class="exp">${g[1]}</p>
+<div class="ex"><b>${g[2]}</b><div class="roma">${roma(g[2])}</div><span>${g[3]}</span><br><button onclick="speak('${g[2]}')">🔊 朗讀例句</button></div></div>`).join('')}
+<label><input type="checkbox" ${d.includes(l[0])?'checked':''} onchange="toggle(${l[0]},this.checked)"> 呢課讀完</label></section>`).join('');
+document.getElementById('prog').style.width=d.length/L.length*100+'%';
+document.getElementById('count').textContent='完成 '+d.length+' / '+L.length+' 課';}
+function toggle(n,on){let d=done();d=on?[...new Set([...d,n])]:d.filter(x=>x!=n);localStorage.setItem('snu4g2',JSON.stringify(d));render();filter()}
+function filter(){let q=document.getElementById('q').value.trim().toLowerCase();document.querySelectorAll('.lesson').forEach(c=>c.style.display=!q||c.dataset.s.includes(q)?'':'none')}
+render();
+</script></body></html>

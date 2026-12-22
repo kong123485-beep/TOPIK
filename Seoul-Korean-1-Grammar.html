@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>首爾大學韓國語1 · Grammar 文法整理</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"Noto Sans TC","Noto Sans KR",sans-serif;background:#fffefb;color:#27272a}
+.wrap{max-width:980px;margin:0 auto;padding:18px 16px 80px}.hero{background:#fff;border:1px solid #ede8df;border-radius:24px;padding:26px;box-shadow:0 10px 35px rgba(0,0,0,.05)}
+.badge{display:inline-block;background:#fdf0d5;color:#9a7a3f;border-radius:999px;padding:5px 12px;font-size:11px;letter-spacing:.08em}
+h1{font-size:clamp(30px,7vw,52px);margin:10px 0 4px;line-height:1.1}.kr{color:#5a8ab5;font-weight:700;font-size:20px}.sub{color:#71717a;line-height:1.7}
+input[type=search]{width:100%;padding:13px 16px;border:1px solid #e4dfd6;border-radius:999px;font-size:15px;margin:14px 0 6px;outline:none;background:#fff}
+.bar{height:10px;background:#f1eadc;border-radius:999px;overflow:hidden}.bar i{display:block;height:100%;width:0;background:#d9a441}
+.lesson{background:#fff;border:1px solid #ede8df;border-radius:20px;padding:18px;margin-top:14px}.lesson.done{background:#fffbf0;border-color:#e8d9b5}
+.no{font-size:11px;color:#b08c4f;font-weight:800;letter-spacing:.1em}h2{margin:5px 0 12px;font-size:22px}
+.g{border-top:1px solid #f3efe6;padding:12px 0}.pat{display:inline-block;background:#eef5fc;color:#33658f;border-radius:10px;padding:5px 11px;font-weight:800;font-size:17px;word-break:keep-all}
+.exp{color:#52525b;line-height:1.75;margin:8px 0}.ex{background:#fffbf0;border-radius:12px;padding:11px 13px;line-height:1.7;word-break:keep-all}.ex b{font-size:17px}.ex span{color:#71717a}
+button{border:1px solid #e4dfd6;background:#fff;border-radius:999px;padding:7px 13px;cursor:pointer;margin-top:8px}
+label{font-size:13px;color:#71717a}input[type=checkbox]{width:18px;height:18px;vertical-align:-3px}
+.roma{color:#b08c4f;font-size:13px;letter-spacing:.02em;word-break:break-all;margin-top:2px}
+.note{background:#fffbf0;border:1px dashed #e4dfd6;border-radius:16px;padding:16px;color:#6b6e76;line-height:1.8;font-size:13px;margin-top:18px}
+</style></head><body><main class="wrap">
+<div class="hero"><span class="badge">SEOUL NATIONAL UNIVERSITY · 한국어 1</span>
+<h1>首爾大學韓國語1<br>Grammar 文法整理</h1><div class="kr">한국어 1 · 문법 정리</div>
+<p class="sub">第1至29課 · 每課文法白話解釋＋例句＋朗讀<br>記住一句睇法：先睇藍色文法式，再睇例句點用。</p>
+<input type="search" id="q" placeholder="搜尋文法：싶습니다、려고、에서、感冒、電影…" oninput="filter()">
+<div class="bar"><i id="prog"></i></div><p class="sub" id="count"></p></div>
+<div id="list"></div>
+<div class="note">呢頁係按課名同學習次序整理嘅文法筆記，解釋同例句係重新寫嘅，唔係照抄書入面原文；次序同書有少少出入時，以書為準。附錄：索引 찾아보기 · 聽力原文 듣기 대본。</div>
+</main><script>
+const L=[[1, "這是什麼？", [["이것은 무엇입니까?", "問「這是什麼」，正式講法。", "이것은 책입니다.", "這是書。"], ["N입니다", "N = 名詞。입니다 = 是（正式）。", "저는 학생입니다.", "我是學生。"], ["이 / 그 / 저", "이 呢個（近我）／그 嗰個（近你）／저 嗰個（遠）。", "저것은 무엇입니까?", "那是什麼？"]]], [2, "您好！", [["안녕하십니까?", "正式打招呼，對長輩／老師用。", "선생님, 안녕하십니까?", "老師，您好！"], ["은/는", "話題標記：講緊邊個／咩。有받침用은，無用는。", "저는 홍콩 사람입니다.", "我是香港人。"], ["입니까?", "입니다 變問句 = 是……嗎？", "학생입니까?", "是學生嗎？"]]], [3, "這裡是什麼地方？", [["여기 / 거기 / 저기", "這裡／那裡（近你）／那裡（遠）。", "여기는 학교입니다.", "這裡是學校。"], ["어디입니까?", "問地方：係邊度？", "화장실은 어디입니까?", "洗手間在哪裡？"]]], [4, "您去食堂嗎？", [["장소 + 에 가다", "에 = 去邊度嗰個目的地。", "식당에 갑니다.", "去食堂。"], ["-(으)십니까?", "尊敬問句：您……嗎？有받침用으십니까。", "어디에 가십니까?", "您去哪裡？"], ["도", "都／也，代替은/는、이/가。", "저도 갑니다.", "我也去。"]]], [5, "今天天氣怎麼樣？", [["날씨가 어떻습니까?", "固定問天氣：天氣點呀？", "오늘은 춥습니다.", "今天很冷。"], ["-ㅂ/습니다", "正式陳述：無받침用ㅂ니다，有用습니다。", "날씨가 좋습니다.", "天氣很好。"], ["그리고 / 그런데", "그리고 = 然後／而且；그런데 = 不過／咁……", "덥습니다. 그런데 바람이 붑니다.", "很熱，不過有風。"]]], [6, "今天是星期幾？", [["무슨 요일입니까?", "무슨 = 什麼（加名詞前面）。", "오늘은 월요일입니다.", "今天是星期一。"], ["날짜 + 에", "幾月幾號做咩，日期後面加에。", "일요일에 쉽니다.", "星期日休息。"]]], [7, "我的房間在3樓", [["에 있습니다 / 없습니다", "喺邊度有／無。있습니다 = 有／在。", "방은 3층에 있습니다.", "房間在3樓。"], ["위 / 아래 / 앞 / 뒤 / 옆", "上面／下面／前面／後面／旁邊。", "책상 위에 책이 있습니다.", "桌上有書。"], ["이/가 있습니다", "邊樣嘢存在，用이/가。", "방에 침대가 있습니다.", "房間裡有床。"]]], [8, "昨天幹什麼了？", [["-았/었습니다", "過去式正式：ㅏ/ㅗ 用았，其他用었，하다→했습니다。", "어제 영화를 봤습니다.", "昨天看了電影。"], ["을/를", "受詞標記：做咩嗰樣嘢。有받침을，無를。", "밥을 먹었습니다.", "吃了飯。"]]], [9, "您從哪裡來？", [["에서 오다", "에서 = 從邊度嚟。", "홍콩에서 왔습니다.", "從香港來。"], ["-(으)셨습니까?", "尊敬過去問句：您做咗……嗎？", "언제 오셨습니까?", "您什麼時候來的？"]]], [10, "是金老師的家嗎？", [["N의 N", "의 = 的。", "김 선생님의 책입니다.", "是金老師的書。"], ["댁 / 분", "집嘅尊敬講法係댁；사람尊敬係분。", "선생님 댁입니까?", "是老師的家嗎？"], ["누구", "邊個；누구의 = 邊個嘅。", "누구의 가방입니까?", "是誰的書包？"]]], [11, "這種蘋果一個多少錢？", [["얼마입니까?", "幾多錢？", "이 사과는 얼마입니까?", "這種蘋果多少錢？"], ["한 개에", "一個（計價）：數量+에 = 每個。", "한 개에 천 원입니다.", "一個一千韓元。"], ["한 / 두 / 세 / 네", "固有數詞1–4，數嘢時變樣。", "사과 두 개 주세요.", "請給我兩個蘋果。"]]], [12, "您要什麼？", [["무엇을 드릴까요?", "舖頭問客人：俾咩您好？드릴까요係客氣講法。", "커피를 드릴까요?", "給您咖啡好嗎？"], ["-(으)ㄹ까요?", "提議／問意見：……好唔好？", "같이 갈까요?", "一起去好嗎？"]]], [13, "快走吧", [["-(으)ㅂ시다", "提議一齊做：……吧。有받침읍시다。", "빨리 갑시다.", "快走吧。"], ["같이", "一齊。", "같이 먹읍시다.", "一起吃吧。"]]], [14, "坐公共汽車", [["(으)로", "用咩交通工具／方法。有받침으로，無로。", "버스로 갑니다.", "坐公共汽車去。"], ["타다 / 내리다", "上車／落車；坐咩車用을/를 타다。", "지하철을 탑니다.", "坐地鐵。"], ["에서 ~ 까지", "由……到……。", "집에서 학교까지 갑니다.", "從家去學校。"]]], [15, "明天晚上忙嗎？", [["시간 + 에", "幾時做，時間後面加에（오늘/내일/어제唔加）。", "내일 저녁에 바쁩니다.", "明天晚上忙。"], ["바쁘다 / 한가하다", "忙／得閒。바쁘다→바쁩니다。", "오늘은 한가합니다.", "今天有空。"]]], [16, "你家裡有幾口人？", [["몇 명입니까?", "幾多人？명係數人單位。", "가족이 네 명입니다.", "家裡有四口人。"], ["이/가 몇 명", "問數量放喺명前面。", "학생이 몇 명입니까?", "有幾個學生？"]]], [17, "你喜歡棒球嗎？", [["을/를 좋아하다", "鍾意咩，前面加을/를。", "야구를 좋아합니다.", "喜歡棒球。"], ["을/를 잘하다 / 못하다", "擅長／唔擅長。", "한국어를 잘합니다.", "韓語說得好。"]]], [18, "昨天是我的生日", [["이었습니다 / 였습니다", "입니다嘅過去式：以前係……。有받침이었습니다。", "어제는 제 생일이었습니다.", "昨天是我的生日。"], ["제 / 내", "제 = 我的（客氣）；내 = 我的（隨意）。", "제 생일입니다.", "是我的生日。"]]], [19, "去慶州旅遊了", [["장소 + 에 갔습니다", "去咗邊度（過去）。", "경주에 갔습니다.", "去了慶州。"], ["장소 + 에서", "喺邊度做活動，用에서，唔係에。", "경주에서 사진을 찍었습니다.", "在慶州拍了照片。"]]], [20, "想買一套衣服", [["-고 싶습니다", "想做……。動詞加고 싶습니다。", "옷을 사고 싶습니다.", "想買衣服。"], ["벌", "數衫單位：一套／一件。", "옷 한 벌을 삽니다.", "買一套衣服。"]]], [21, "週末你打算幹什麼？", [["-(으)려고 합니다", "打算做……。有받침으려고 합니다。", "주말에 쉬려고 합니다.", "週末打算休息。"], ["-고 싶다 vs -(으)려고 하다", "싶다 = 想（願望）；려고 하다 = 打算（已決定）。", "여행을 가려고 합니다.", "打算去旅行。"]]], [22, "感冒了", [["감기에 걸리다", "固定講法：感冒咗，唔講감기를。", "감기에 걸렸습니다.", "感冒了。"], ["아프다", "痛／唔舒服。머리가 아프다 = 頭痛。", "머리가 아픕니다.", "頭痛。"], ["병원에 가다", "去醫院／診所。", "병원에 갔습니다.", "去了醫院。"]]], [23, "您要點什麼？", [["주문하시겠습니까?", "餐廳問：您要點咩？겠加客氣／意願。", "무엇을 주문하시겠습니까?", "您要點什麼？"], ["-겠습니다", "我會／我要……（意願，正式）。", "비빔밥을 먹겠습니다.", "我要吃拌飯。"]]], [24, "我7點鐘起床", [["시 / 분", "點／分，用漢字數詞：일곱 시唔係，7시讀일곱 시。", "일곱 시에 일어납니다.", "7點起床。"], ["부터 ~ 까지", "由幾點到幾點。", "아홉 시부터 다섯 시까지 일합니다.", "9點工作到5點。"]]], [25, "今天我來付茶錢", [["제가", "저+가：我（做主語，強調係我）。", "오늘은 제가 냅니다.", "今天我來付。"], ["내겠습니다", "내다 = 俾錢；겠습니다 = 我嚟／我會。", "차 값을 내겠습니다.", "我來付茶錢。"]]], [26, "寒假期間你要做什麼？", [["동안", "期間：방학 동안 = 假期期間。", "겨울 방학 동안 여행합니다.", "寒假期間去旅行。"], ["-(으)시겠습니까?", "客氣問對方意願：您打算……？", "무엇을 하시겠습니까?", "您要做什麼？"]]], [27, "我想去書店", [["장소 + 에 가고 싶습니다", "想去邊度。", "서점에 가고 싶습니다.", "想去書店。"], ["-고 싶어하다", "講第三者想做，要加어하다。", "친구는 서점에 가고 싶어합니다.", "朋友想去書店。"]]], [28, "請給我換成韓元", [["(으)로 바꾸다", "換成……。한국 돈으로 = 換成韓元。", "한국 돈으로 바꿉니다.", "換成韓元。"], ["-아/어 주십시오", "正式請人做：請……。日常講주세요。", "바꿔 주십시오.", "請給我換。"]]], [29, "是什麼電影？", [["무슨 + 명사", "咩……？무슨 영화 = 咩電影。", "무슨 영화입니까?", "是什麼電影？"], ["재미있다 / 재미없다", "有趣／無聊。", "영화가 재미있습니다.", "電影很有趣。"]]]];
+
+function roma(t){
+ const I=['g','kk','n','d','tt','r','m','b','pp','s','ss','','j','jj','ch','k','t','p','h'];
+ const V=['a','ae','ya','yae','eo','e','yeo','ye','o','yo','u','yu','eu','ui','i','a','ae','ya','yae','eo','e','yeo','ye','o','yo','u','yu','eu','ui','i'];
+ const VV=['a','ae','ya','yae','eo','e','yeo','ye','o','wa','wae','oe','yo','u','wo','we','wi','yu','eu','ui','i'];
+ const F=['','k','k','k','n','n','n','t','l','k','m','l','l','l','p','l','m','p','p','t','t','ng','t','t','k','t','p','t'];
+ const FL=['','g','kk','gs','n','nj','nh','d','l','lg','lm','lb','ls','lt','lp','lh','m','b','bs','s','ss','ng','j','ch','k','t','p','h'];
+ let syl=[...t].map(c=>{let n=c.charCodeAt(0)-0xAC00;return (n>=0&&n<11172)?[Math.floor(n/588),Math.floor(n%588/28),n%28]:c});
+ let out='';
+ for(let i=0;i<syl.length;i++){let x=syl[i];
+  if(!Array.isArray(x)){out+=x;continue}
+  let ini=I[x[0]], fin=F[x[2]];
+  // 連音：尾音去下一個無聲母音節
+  if(x[2]&&x[2]!=21&&Array.isArray(syl[i+1])&&syl[i+1][0]==11){fin='';syl[i+1]=[0,syl[i+1][1],syl[i+1][2]];out+=ini+VV[x[1]]+FL[x[2]].replace(/^(.)/,'$1');continue}
+  if(x[0]==11&&i>0&&Array.isArray(syl[i-1]))ini='';
+  out+=ini+VV[x[1]]+fin;
+ }
+ return out.replace(/\s+/g,' ').trim();
+}
+function speak(t){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang='ko-KR';u.rate=.85;speechSynthesis.speak(u)}
+function done(){try{return JSON.parse(localStorage.getItem('snu1g')||'[]')}catch(e){return[]}}
+function render(){let d=done();document.getElementById('list').innerHTML=L.map(l=>`<section class="lesson ${d.includes(l[0])?'done':''}" data-s="${JSON.stringify(l).toLowerCase().replace(/"/g,'')}">
+<div class="no">第 ${l[0]} 課 · ${l[0]}과</div><h2>${l[1]}</h2>
+${l[2].map(g=>`<div class="g"><span class="pat">${g[0]}</span><div class="roma">${roma(g[0])}</div><p class="exp">${g[1]}</p>
+<div class="ex"><b>${g[2]}</b><div class="roma">${roma(g[2])}</div><span>${g[3]}</span><br><button onclick="speak('${g[2]}')">🔊 朗讀例句</button></div></div>`).join('')}
+<label><input type="checkbox" ${d.includes(l[0])?'checked':''} onchange="toggle(${l[0]},this.checked)"> 呢課讀完</label></section>`).join('');
+document.getElementById('prog').style.width=d.length/L.length*100+'%';
+document.getElementById('count').textContent='完成 '+d.length+' / '+L.length+' 課';}
+function toggle(n,on){let d=done();d=on?[...new Set([...d,n])]:d.filter(x=>x!=n);localStorage.setItem('snu1g',JSON.stringify(d));render();filter()}
+function filter(){let q=document.getElementById('q').value.trim().toLowerCase();document.querySelectorAll('.lesson').forEach(c=>c.style.display=!q||c.dataset.s.includes(q)?'':'none')}
+render();
+</script></body></html>
