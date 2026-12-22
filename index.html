@@ -1,58 +1,39 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
-<head><style>
-@font-face {
-  font-family: "Optimistic";
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Optimistic Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
-}
-:where(html) {
-  font-family: "Optimistic", system-ui, sans-serif;
-}
-:where(code, pre, kbd, samp) {
-  font-family: "Optimistic Mono", ui-monospace, monospace;
-}
-</style>
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TOPIK · 韓語能力考試學習筆記</title>
 <style>
-  *{box-sizing:border-box} body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","Noto Sans KR",sans-serif;background:#fffefb;color:#18181b}
-  header{position:sticky;top:0;background:rgba(255,254,251,.9);backdrop-filter:blur(12px);border-bottom:1px solid #ede8df}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","Noto Sans KR",sans-serif;background:#fffefb;color:#18181b}
+  header{position:sticky;top:0;background:rgba(255,254,251,.92);backdrop-filter:blur(12px);border-bottom:1px solid #ede8df;z-index:10}
   .wrap{max-width:1000px;margin:0 auto;padding:0 20px}
-  .top{display:flex;justify-content:space-between;align-items:center;padding:14px 0;font-size:14px}
-  .top a{color:#6b6e76;text-decoration:none}.top a:hover{color:#18181b}
+  .top{display:flex;justify-content:space-between;align-items:center;padding:14px 0;font-size:14px;gap:12px;flex-wrap:wrap}
+  .top a{color:#6b6e76;text-decoration:none}
   .hero{border:1px solid #ede8df;border-radius:24px;background:#fff;padding:28px;margin:20px 0;box-shadow:0 10px 40px rgba(27,25,22,.06)}
   .hero h1{font-family:Georgia,serif;font-size:64px;line-height:.9;margin:8px 0;letter-spacing:-2px}
-  .hero p{color:#6b6e76;margin:6px 0 0}
-  .badge{display:inline-block;background:#18181b;color:#fff;border-radius:999px;padding:5px 12px;font-size:11px}
-  .badge.new{background:#fdf0d5;color:#b08c4f}
+  .hero p{color:#6b6e76;margin:6px 0 0;line-height:1.6}
+  .badge{display:inline-block;background:#3f3f46;color:#fff;border-radius:999px;padding:5px 12px;font-size:11px;letter-spacing:.08em}
   section{margin:28px 0}
-  h2{font-size:22px;margin:0 0 4px} .sub{color:#a1a1aa;font-size:12px;margin-bottom:14px}
+  h2{font-size:22px;margin:0 0 4px}
+  .sub{color:#a1a1aa;font-size:12px;margin-bottom:14px}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr));gap:12px}
   a.card{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid #ede8df;border-radius:16px;background:#fff;padding:16px;text-decoration:none;color:#18181b;box-shadow:0 2px 8px rgba(27,25,22,.04);min-width:0}
-  a.card:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(27,25,22,.1)}
-  a.card b{font-family:monospace;font-size:13px;word-break:break-all}
-  a.card small{display:block;color:#a1a1aa;font-size:11px;margin-top:4px}
+  a.card b{font-family:ui-monospace,monospace;font-size:13px;word-break:break-all}
+  a.card small{display:block;color:#8b8e96;font-size:12px;margin-top:4px;line-height:1.5}
   a.card.featured{border-color:#e4dfd6;background:#fffbf0}
+  .right{display:flex;align-items:center;gap:6px;flex-shrink:0}
   .tag{font-size:10px;background:#eef5fc;color:#5a8ab5;border-radius:999px;padding:3px 8px;white-space:nowrap}
-  .tag.beige{background:#fffbf0;color:#b08c4f}
+  .tag.beige{background:#fdf0d5;color:#9a7a3f}
   .go{width:28px;height:28px;flex-shrink:0;border:1px solid #ede8df;border-radius:50%;display:grid;place-items:center}
-  .note{background:#fffbf0;border:1px dashed #e4dfd6;border-radius:16px;padding:16px;font-size:13px;color:#6b6e76;line-height:1.7;word-break:break-word}
-  .note b{color:#18181b}
+  .note{background:#fffbf0;border:1px dashed #e4dfd6;border-radius:16px;padding:16px;font-size:13px;color:#6b6e76;line-height:1.8;word-break:break-word;margin:28px 0}
+  .note code{word-break:break-all}
   footer{border-top:1px solid #ede8df;padding:18px 0;font-size:11px;color:#a1a1aa;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   input{width:100%;padding:13px 16px;border:1px solid #e4dfd6;border-radius:999px;font-size:15px;outline:none;background:#fff}
   input:focus{border-color:#5a8ab5;box-shadow:0 0 0 4px #eef5fc}
-  @media(max-width:600px){.hero h1{font-size:48px}.hero{padding:22px}}
+  .empty{display:none;text-align:center;color:#a1a1aa;padding:24px;font-size:14px}
+  @media(max-width:600px){.hero h1{font-size:48px}.hero{padding:22px}.wrap{padding:0 14px}}
 </style>
 </head>
 <body>
@@ -62,54 +43,62 @@
     <span class="badge">KOREAN STUDY ARCHIVE</span>
     <h1>TOPIK<sup style="font-size:16px">®</sup></h1>
     <p>韓語能力考試學習筆記<br><span style="font-size:14px">한국어 능력시험 · 학습 아카이브</span></p>
-    <p style="margin-top:16px"><input id="q" placeholder="依檔名搜尋 / 파일명 검색 — 例如：72、94、Grammar、topik1、basic…" oninput="filter()"></p>
+    <p style="margin-top:16px"><input id="q" placeholder="依檔名搜尋 / 파일명 검색 — 例如：日常、94、Grammar、topik1、basic…" oninput="filter()"></p>
   </div>
 
-  <section>
+  <section data-sec>
     <h2>文法總整理</h2><div class="sub">Grammar · 문법 총정리</div>
     <div class="grid">
-      <a class="card featured" href="./Korean-Topik1-4-Grammar-V3.html"><span><b>Korean-Topik1-4-Grammar-V3.html</b><small>TOPIK I-IV 文法總整理 · Grammar V3</small></span><span><span class="tag beige">NEW · 文法</span> <span class="go">↗</span></span></a>
+      <a class="card featured" href="./Korean-Topik1-4-Grammar-V3.html"><span><b>Korean-Topik1-4-Grammar-V3.html</b><small>TOPIK I-IV 文法總整理 · Grammar V3</small></span><span class="right"><span class="tag beige">NEW · 文法</span><span class="go">↗</span></span></a>
+      <a class="card featured" href="./korean_daily_grammar_notes.html"><span><b>korean_daily_grammar_notes.html</b><small>韓文日常語法筆記 · 한국어 일상 문법 노트</small></span><span class="right"><span class="tag beige">改名 · 日常文法</span><span class="go">↗</span></span></a>
     </div>
   </section>
 
-  <section>
+  <section data-sec>
     <h2>學習規劃</h2><div class="sub">Planning · 학습 계획</div>
     <div class="grid">
-      <a class="card" href="./Topik_study.html"><span><b>Topik_study.html</b><small>TOPIK 學習總覽</small></span><span><span class="tag">Guide</span> <span class="go">↗</span></span></a>
+      <a class="card" href="./Topik_study.html"><span><b>Topik_study.html</b><small>TOPIK 學習總覽</small></span><span class="right"><span class="tag">Guide</span><span class="go">↗</span></span></a>
     </div>
   </section>
 
-  <section>
+  <section data-sec>
     <h2>TOPIK I · 初級</h2><div class="sub">TOPIK I · 초급</div>
     <div class="grid">
-      <a class="card featured" href="./korean_basic_notes.html"><span><b>korean_basic_notes.html</b><small>韓語基礎筆記 · Basic Notes</small></span><span><span class="tag beige">NEW · 基礎</span> <span class="go">↗</span></span></a>
+      <a class="card featured" href="./korean_basic_notes.html"><span><b>korean_basic_notes.html</b><small>韓語基礎筆記 · Basic Notes</small></span><span class="right"><span class="tag beige">NEW · 基礎</span><span class="go">↗</span></span></a>
       <a class="card" href="./topik1_notes.html"><span><b>topik1_notes.html</b><small>TOPIK I 筆記</small></span><span class="go">↗</span></a>
       <a class="card" href="./topik1_word.html"><span><b>topik1_word.html</b><small>TOPIK I 單字</small></span><span class="go">↗</span></a>
     </div>
   </section>
 
-  <section>
+  <section data-sec>
     <h2>TOPIK II · 進階</h2><div class="sub">TOPIK II · 중고급</div>
     <div class="grid">
       <a class="card" href="./topik2_notes.html"><span><b>topik2_notes.html</b><small>TOPIK II 筆記</small></span><span class="go">↗</span></a>
       <a class="card" href="./Topik-94.html"><span><b>Topik-94.html</b><small>94 條核心文法</small></span><span class="go">↗</span></a>
-      <a class="card" href="./72.html"><span><b>72.html</b><small>72 條必考文法</small></span><span class="go">↗</span></a>
     </div>
   </section>
 
-  <div class="note"><b>呢個 v3 已加：</b><code>korean_basic_notes.html</code>（放喺 TOPIK I · 初級第一格）<br>
-  ✅ 有 link：<code>Korean-Topik1-4-Grammar-V3.html</code>、<code>Topik_study.html</code>、<code>korean_basic_notes.html</code>、<code>topik1_notes.html</code>、<code>topik1_word.html</code>、<code>topik2_notes.html</code>、<code>Topik-94.html</code>、<code>72.html</code>（共 8 個）<br>
-  ⏸️ 暫時無 link：<code>topik1_youtube.html</code>、<code>規劃表.html</code><br><br>
-  <b>注意大小寫：</b><code>Topik_study.html</code>、<code>Topik-94.html</code> 嘅 T 係大階；<code>korean_basic_notes.html</code> 全細階。</div>
+  <div class="empty" id="empty">搵唔到，試下搜尋：日常、文法、topik1、basic</div>
+
+  <div class="note"><b>今次改咗：</b>原本嘅 <code>72.html</code>（72 條必考文法）改名做 <code>korean_daily_grammar_notes.html</code>（韓文日常語法筆記），搬咗去「文法總整理」嗰格，唔再用 72 做名。<br>
+  ✅ 有 link（共 8 個）：<code>Korean-Topik1-4-Grammar-V3.html</code>、<code>korean_daily_grammar_notes.html</code>、<code>Topik_study.html</code>、<code>korean_basic_notes.html</code>、<code>topik1_notes.html</code>、<code>topik1_word.html</code>、<code>topik2_notes.html</code>、<code>Topik-94.html</code><br>
+  ⏸ 暫時無 link：<code>topik1_youtube.html</code>、<code>規劃表.html</code><br>
+  <b>注意大小寫：</b><code>Korean-Topik1-4-Grammar-V3.html</code>、<code>Topik_study.html</code>、<code>Topik-94.html</code> 有大階；其餘全細階。記得將 repo 入面個舊檔一齊改名做 <code>korean_daily_grammar_notes.html</code>，條 link 先唔會死。</div>
 </main>
-<footer class="wrap"><span>kong123485-beep / TOPIK</span><span>© 2026 · v3 · 8 files</span></footer>
+<footer class="wrap"><span>kong123485-beep / TOPIK</span><span>© 2026 · v4 · 8 files</span></footer>
 <script>
 function filter(){
-  var q=document.getElementById('q').value.toLowerCase();
-  document.querySelectorAll('a.card').forEach(function(c){
-    c.style.display = c.textContent.toLowerCase().includes(q) ? 'flex' : 'none';
+  var q=document.getElementById('q').value.trim().toLowerCase(), any=false;
+  document.querySelectorAll('section[data-sec]').forEach(function(sec){
+    var shown=0;
+    sec.querySelectorAll('a.card').forEach(function(c){
+      var hit=!q||c.textContent.toLowerCase().includes(q);
+      c.style.display=hit?'flex':'none'; if(hit)shown++;
+    });
+    sec.style.display=shown?'':'none'; if(shown)any=true;
   });
+  document.getElementById('empty').style.display=any?'none':'block';
 }
 </script>
-<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body>
+</body>
 </html>
