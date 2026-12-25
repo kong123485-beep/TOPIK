@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TOPIK 1 文法串連溫習</title>
+<style>
+body{font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;background:#fff8ec;color:#5b4a2f;margin:0;padding:16px;line-height:1.65}
+h1{font-size:25px;margin:4px 0}.sub{color:#8a7355}
+input{width:100%;box-sizing:border-box;padding:12px;border:2px solid #f0d9a8;border-radius:12px;font-size:16px;background:#fff}
+.card{background:#fff;border:2px solid #f6e3bb;border-radius:16px;padding:14px;margin:12px 0;box-shadow:0 2px 8px rgba(200,160,80,.12)}
+.tag{display:inline-block;background:#e8f6ff;color:#2f6b8a;padding:2px 10px;border-radius:999px;font-size:13px}
+.big{font-size:19px;font-weight:700}.ex{background:#fffaf0;border-radius:10px;padding:8px;margin:6px 0;word-break:break-word}
+.remember{background:#eef9ee;border-radius:10px;padding:8px;margin-top:8px}
+button{border:0;background:#ffb84d;color:#fff;padding:8px 14px;border-radius:999px;font-size:15px;margin-top:8px}
+.ans{display:none;background:#fff3d6;border-radius:10px;padding:8px;margin-top:8px}
+table{width:100%;border-collapse:collapse;table-layout:fixed;word-break:break-word}
+th,td{padding:7px;border-bottom:1px solid #f3e5c8;text-align:left;vertical-align:top}th{background:#fff3d6}
+</style></head><body>
+<h1>🇰🇷 TOPIK 1 文法串連</h1>
+<div class="sub">唔係背書，係一題一題拎返出嚟用</div>
+<p><input id="q" placeholder="搜尋：하다 / 에서 / 안 / 못 / 서..."></p>
+<div id="list"></div>
+<script>
+const data=[
+["助詞","에 / 에서 / 을·를","에 = 去邊 / 喺邊存在<br>에서 = 喺邊度做動作<br>을/를 = 食咩、買咩","학교에 가요. 去學校<br>학교에서 공부해요. 喺學校讀書<br>밥을 먹어요. 食飯","학교___ 가요 / 학교___ 공부해요 / 밥___ 먹어요","에 / 에서 / 을"],
+["助詞","은/는 vs 이/가","은/는 = 講緊嗰樣嘢 = は<br>이/가 = 嗰樣嘢點樣 / 發生咩 = が","저는 학생이에요. 我係學生<br>날씨가 좋아요. 天氣好<br>오늘은 바빠요. 講緊今日，今日忙<br>이름이 뭐예요? 個名係咩","오늘___ 바빠요 / 이름___ 뭐예요 / 친구___ 왔어요","은 / 이 / 가（친구冇尾音）"],
+["過去式","았어요 / 었어요 / 했어요","先問：係咪 하다？<br>係 → 했어요，唔使睇母音<br>唔係 → ㅏ/ㅗ 用 았어요，其他 었어요","먹었어요 食咗<br>갔어요 去咗<br>봤어요 睇咗<br>공부했어요 讀咗書<br>있었어요 當時喺度","운동___ / 없___ / 공부___","했어요 / 없었어요 / 했어요"],
+["하다家族","하다 → 해","하다 見到咩都先變 해","공부해요 而家讀<br>공부했어요 讀咗<br>공부해야 해요 要讀<br>공부해 주세요 請讀","요리___ (過去) / 청소___ (過去)","요리했어요 / 청소했어요"],
+["想 / 要","-고 싶어요 / -아·어야 해요","고 싶어요 = 想做 = 〜たい<br>아/어야 해요 = 要做<br>하다 → 해야 해요","한국에 가고 싶어요. 想去韓國<br>약을 먹어야 해요. 要食藥<br>공부해야 해요. 要讀書","가___ (想) / 먹___ (要) / 공부하___ (要)","고 싶어요 / 어야 해요 / 해야 해요"],
+["否定","안 vs 못","안 = 唔做，自己揀<br>못 = 做唔到，冇辦法","안 마셔요 唔飲<br>못 가요 去唔到<br>못 해요 做唔到","바빠서 ___ 가요 / 술을 ___ 마셔요","못 / 안"],
+["能力","-(으)ㄹ 수 있어요","成串背，수 唔可以漏<br>有尾音 을 수，冇尾音 ㄹ 수","할 수 있어요 做得到<br>할 수 없어요 做唔到<br>먹을 수 있어요 食得","운전할 ___ 있어요 / 먹___ 수 있어요","수 / 을"],
+["請求","-아/어 주세요","請做 = 〜てください<br>하다 → 해 주세요","말해 주세요 請講<br>열어 주세요 請開<br>찍어 주세요 請影相","말하___ / 열___ / 설명하___","해 주세요 / 어 주세요 / 해 주세요"],
+["連接詞","-고 / -지만 / -아·어서","고 = 同埋 / 然後<br>지만 = 但係<br>아/어서 = 因為所以","먹고 가요 食完去<br>비싸지만 맛있어요 貴但好食<br>바빠서 못 가요 因為忙去唔到","먹___ 가요 / 비싸___ 맛있어요 / 바쁘___ 못 가요","고 / 지만 / 바빠서"],
+["因為所以","해서 / 아파서 / 와서","해요 = 句尾，講完<br>해서 = 中間，仲有下半句<br>固定串：바빠서、아파서","배가 아파서 병원에 가요. 肚痛去醫院<br>행복해서 웃어요. 開心所以笑<br>비가 와서 집에 있어요. 落雨所以喺屋企","아프___ / 행복하___ / 오___","아파서 / 행복해서 / 와서"],
+["時間","-기 전에 / -(으)ㄴ 후에","전에 前面用 기<br>후에 前面用 ㄴ<br>有尾音 은 후에，冇尾音 ㄴ 후에","자기 전에 양치해요. 瞓覺之前刷牙<br>밥을 먹은 후에 공부해요. 食完飯之後讀書<br>공부한 후에 쉬어요. 讀完書休息","가___ 전에 / 먹___ 후에 / 자___ 전에 / 공부하___ 후에","가기 전에 / 먹은 후에 / 자기 전에 / 공부한 후에"],
+];
+function render(){
+ let q=document.getElementById('q').value.toLowerCase();
+ document.getElementById('list').innerHTML=data.filter(x=>x.join(' ').toLowerCase().includes(q)).map((x,i)=>`
+ <div class="card"><span class="tag">${x[0]}</span>
+ <div class="big">${x[1]}</div>
+ <div class="remember">💡 ${x[2]}</div>
+ <div class="ex">${x[3]}</div>
+ <div><b>試下填：</b><br>${x[4]}</div>
+ <button onclick="let a=this.nextElementSibling;a.style.display=a.style.display=='block'?'none':'block'">睇答案</button>
+ <div class="ans">✅ ${x[5]}</div></div>`).join('')||'<p>搵唔到</p>';
+}
+document.getElementById('q').oninput=render;render();
+</script></body></html>
