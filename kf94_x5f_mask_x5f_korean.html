@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KF94 口罩韓文｜讀音＋文法</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang HK","Microsoft JhengHei",sans-serif;background:#f4f8f5;color:#26332b;line-height:1.65}
+header{position:sticky;top:0;background:#e7f3ea;padding:14px 16px;border-bottom:1px solid #cfe3d4;z-index:5}
+h1{font-size:22px;margin:0} .sub{font-size:14px;color:#55705f}
+button{margin-top:8px;border:0;background:#2e7d4f;color:#fff;padding:8px 14px;border-radius:999px;font-size:15px}
+main{max-width:760px;margin:auto;padding:14px}
+h2{font-size:20px;margin:26px 2px 10px;color:#1f5c39}
+.card{background:#fff;border:1px solid #dce9df;border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:0 2px 8px #0000000d}
+.ko{font-size:20px;font-weight:700;word-break:keep-all}
+.ro{color:#b3541e;font-size:15px;margin-top:2px}
+.zh{margin-top:4px}
+.gram{background:#fff7e8;border-color:#f0ddb8}
+.tag{display:inline-block;background:#dff0e4;color:#1f5c39;border-radius:999px;padding:1px 9px;font-size:13px;font-weight:700}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden}
+td,th{border-bottom:1px solid #e3eee6;padding:9px;text-align:left;vertical-align:top}
+th{background:#e7f3ea}.small{font-size:14px;color:#5b6b60}
+.hide .ro{display:none}
+</style></head><body>
+<header><h1>KF94 口罩韓文</h1><div class="sub">讀音＋中文＋文法重點｜TOPIK 2–3級，少少4級生字</div>
+<button onclick="document.body.classList.toggle('hide')">開／關讀音</button></header>
+<main>
+<h2>正面</h2>
+<div id="front"></div>
+<h2>點戴口罩</h2><div id="use"></div>
+<h2>功效同注意事項</h2><div id="warn"></div>
+<h2>產品資料生字</h2><div id="info"></div>
+<h2>環保棄置</h2><div id="eco"></div>
+<h2>文法重點總表</h2>
+<table><tr><th>文法</th><th>意思</th><th>例子</th></tr>
+<tr><td><b>-도록</b></td><td>令到、使到</td><td>감싸도록<br><span class="ro">gam-ssa-do-rok</span><br>令佢包住</td></tr>
+<tr><td><b>-(으)ㄴ 후</b></td><td>之後</td><td>맞춘 후<br><span class="ro">mat-chun hu</span><br>貼合之後</td></tr>
+<tr><td><b>-아야/어야</b></td><td>必須……先得</td><td>착용해야<br><span class="ro">cha-gyong-hae-ya</span><br>必須戴</td></tr>
+<tr><td><b>-지 말 것</b></td><td>唔好……（告示）</td><td>만지지 말 것<br><span class="ro">man-ji-ji mal geot</span><br>唔好摸</td></tr>
+<tr><td><b>동사＋기</b></td><td>動詞變名詞</td><td>숨 쉬기<br><span class="ro">sum swi-gi</span><br>呼吸</td></tr>
+<tr><td><b>-를 위한</b></td><td>為咗……</td><td>지구를 위한<br><span class="ro">ji-gu-reul wi-han</span><br>為地球</td></tr>
+<tr><td><b>-게</b></td><td>……地</td><td>올바르게<br><span class="ro">ol-ba-reu-ge</span><br>正確地</td></tr>
+<tr><td><b>-기 바랍니다</b></td><td>請……（正式）</td><td>상의하시기 바랍니다<br><span class="ro">sang-ui-ha-si-gi ba-ram-ni-da</span><br>請商量</td></tr>
+</table>
+<p class="small">讀音係俾你跟讀用嘅近似羅馬拼音，唔係正式 Revised Romanization 考試寫法。</p>
+</main>
+<script>
+const data={
+front:[
+["식약처 허가","sik-yak-cheo heo-ga","食藥處許可"],
+["의약외품","ui-yak-oe-pum","醫藥外品"],
+["마스크 속 공간이 여유로워 숨 쉬기 편안한 새부리형 마스크","ma-seu-keu sok gong-gan-i yeo-yu-ro-wo sum swi-gi pyeon-an-han sae-bu-ri-hyeong ma-seu-keu","口罩入面空間夠大，呼吸舒服嘅鳥嘴型口罩","여유로워：因為寬敞，所以……｜숨 쉬기：呼吸呢件事｜편안한：舒服嘅"],
+["황사 방역 보건용","hwang-sa bang-yeok bo-geon-yong","防黃沙、防疫、保健用"],
+["100% 국내생산","baek-peo-sen-teu guk-nae-saeng-san","100%韓國國內生產"],
+["3중 필터","sam-jung pil-teo","三重濾芯"],
+["3D 입체적 구조","sam-di ip-che-jeok gu-jo","3D立體結構"],
+["화이트","hwa-i-teu","白色 White"],
+["기능성 코 지지대","gi-neung-seong ko ji-ji-dae","功能性鼻樑支撐條"],
+["고탄력 이어밴드","go-tan-ryeok i-eo-baen-deu","高彈力耳帶"],
+["3중 차단 필터","sam-jung cha-dan pil-teo","三重阻隔濾芯"],
+["대형 5매입","dae-hyeong o-mae-ip","大碼 5個裝。매係口罩、紙嘅量詞"],
+["계산 바코드 ₩2,000","gye-san ba-ko-deu","結帳條碼，2,000韓元"]],
+use:[
+["사용방법","sa-yong-bang-beop","使用方法"],
+["마스크를 코와 턱을 감싸도록 안면에 맞춘 후","ma-seu-keu-reul ko-wa teo-geul gam-ssa-do-rok an-myeo-ne mat-chun hu","將口罩貼合面部，包住鼻同下巴之後","감싸다 包住｜-도록 令到｜-ㄴ 후 之後"],
+["양쪽의 고무밴드를 귀에 걸어 고정시킨다","yang-jjo-gui go-mu-baen-deu-reul gwi-e geo-reo go-jeong-si-kin-da","將兩邊橡筋掛耳固定","걸어 掛上｜고정시키다 固定"],
+["양 손의 손가락으로 코편을 눌러 준다","yang so-nui son-ga-ra-geu-ro ko-pyeo-neul nul-leo jun-da","用雙手手指按壓鼻樑條","손가락으로 用手指｜눌러 주다 按壓"],
+["코밀착 부분이 코에 밀착되도록","ko-mil-chak bu-bu-ni ko-e mil-chak-doe-do-rok","令貼鼻部分貼實鼻","밀착되다 緊貼"],
+["양 손으로 마스크 전체를 감싸고 공기누설을 체크하여","yang so-neu-ro ma-seu-keu jeon-che-reul gam-ssa-go gong-gi-nu-seo-reul che-keu-ha-yeo","用雙手包住成個口罩，檢查有冇漏氣","-고 然後｜공기누설 漏氣｜체크하여 書面語嘅 체크해서"],
+["안면에 밀착되도록 조정한다","an-myeo-ne mil-chak-doe-do-rok jo-jeong-han-da","調整到貼面","조정한다 調整，說明書陳述式"],
+["위와 같은 방법으로 착용해야","wi-wa ga-teun bang-beo-beu-ro cha-gyong-hae-ya","要用上面方法戴，先可以……","위와 같은 同上面一樣｜-아야 必須"],
+["마스크 착용 효과를 최대화할 수 있다","ma-seu-keu cha-gyong hyo-gwa-reul choe-dae-hwa-hal su it-da","可以將口罩效果最大化","-ㄹ 수 있다 能夠"]],
+warn:[
+["효능효과","hyo-neung-hyo-gwa","功效效果"],
+["황사, 미세먼지 등 입자성 유해물질 및 감염원으로부터 호흡기 보호","hwang-sa, mi-se-meon-ji deung ip-ja-seong yu-hae-mul-jil mit ga-myeo-mwo-neu-ro-bu-teo ho-heup-gi bo-ho","保護呼吸系統，免受黃沙、微塵等粒子有害物質同感染源侵害","미세먼지 微塵｜등 等｜및 及｜-으로부터 免受／由"],
+["주의사항","ju-ui-sa-hang","注意事項"],
+["수건, 휴지 등을 사용하여 호흡기를 감싼 다음 그 위에 착용하지 말 것","su-geon, hyu-ji deu-ngeul sa-yong-ha-yeo ho-heup-gi-reul gam-ssan da-eum geu wi-e cha-gyong-ha-ji mal geot","唔好用毛巾、紙巾包住口鼻，再喺上面戴口罩","-지 말 것 唔好……"],
+["마스크 안쪽이 오염되었을 시에는 사용하지 말 것","ma-seu-keu an-jjo-gi o-yeom-doe-eo-sseul si-e-neun sa-yong-ha-ji mal geot","口罩內側污染咗嗰陣，唔好用","-었을 시에는 ……嗰陣，書面語"],
+["세탁하여 사용하지 말 것","se-ta-ka-yeo sa-yong-ha-ji mal geot","唔好洗完再用"],
+["세탁을 하면 필터기능이 저하됨","se-ta-geul ha-myeon pil-teo-gi-neu-ngi jeo-ha-doem","洗咗，濾芯功能會下降","-으면 如果｜저하되다 下降"],
+["면체를 찌그러뜨리거나 변형하여 사용하지 말 것","myeon-che-reul jji-geu-reo-tteu-ri-geo-na byeon-hyeong-ha-yeo sa-yong-ha-ji mal geot","唔好壓扁或者令口罩變形之後用","-거나 或者"],
+["착용 중 마스크의 표면을 만지지 말 것","cha-gyong jung ma-seu-keu-ui pyo-myeo-neul man-ji-ji mal geot","戴緊嗰陣唔好摸口罩表面","착용 중 佩戴中"],
+["임산부, 호흡기·심혈관 질환자, 어린이, 노약자 등","im-san-bu, ho-heup-gi sim-hyeol-gwan ji-hwan-ja, eo-ri-ni, no-yak-ja deung","孕婦、呼吸／心血管病患者、小朋友、老弱人士等"],
+["마스크 착용으로 호흡이 불편한 경우 사용을 중지하고","ma-seu-keu cha-gyong-eu-ro ho-heu-bi bul-pyeon-han gyeong-u sa-yo-ngeul jung-ji-ha-go","如果戴口罩呼吸唔舒服，要停止使用","-인 경우 ……嘅情況"],
+["필요시 의사 등의 전문가와 상의하시기 바랍니다","pi-ryo-si ui-sa deu-ngui jeon-mun-ga-wa sang-ui-ha-si-gi ba-ram-ni-da","有需要請同醫生等專家商量","필요시 有需要時｜-기 바랍니다 請……"]],
+info:[
+["제품명","je-pum-myeong","產品名"],
+["흰색, 검정색, 회색, 분홍색, 연한황색, 노란색","hin-saek, geom-jeong-saek, hoe-saek, bun-hong-saek, yeon-han-hwang-saek, no-ran-saek","白色、黑色、灰色、粉紅色、淺黃色、黃色"],
+["원료의 명칭","wol-lyo-ui myeong-ching","原料名稱"],
+["본체, 겉감, 부직포, 필터","bon-che, geot-gam, bu-jik-po, pil-teo","本體、外層、無紡布、濾芯"],
+["안감","an-gam","內層"],
+["귀끈","gwi-kkeun","耳繩"],
+["코고정용 코편","ko-go-jeong-yong ko-pyeon","鼻樑固定條"],
+["제조원","je-jo-won","製造商"],
+["제조국 대한민국","je-jo-guk dae-han-min-guk","製造國：大韓民國"],
+["제조번호 제품 하단 표시","je-jo-beon-ho je-pum ha-dan pyo-si","製造編號見產品底部"],
+["사용기한 제품 하단 표시일까지","sa-yong-gi-han je-pum ha-dan pyo-si-il-kka-ji","使用期限至產品底部標示日期"],
+["1~30℃ 실온보관","il-bu-teo sam-sip-do sil-on-bo-gwan","1至30度室溫保存"],
+["마스크종류 보건용 마스크","ma-seu-keu-jong-nyu bo-geon-yong ma-seu-keu","口罩種類：保健用口罩"],
+["포장매수 5매","po-jang-mae-su o-mae","包裝數量：5個"]],
+eco:[
+["지구를 위한 작은 실천","ji-gu-reul wi-han ja-geun sil-cheon","為地球嘅小小實踐","-를 위한 為咗……"],
+["마스크귀걸이자르기","ma-seu-keu-gwi-geo-ri-ja-reu-gi","剪口罩耳繩"],
+["야생동물살리기","ya-saeng-dong-mul-sal-li-gi","拯救野生動物"],
+["마스크를 올바르게 폐기해주세요","ma-seu-keu-reul ol-ba-reu-ge pye-gi-hae-ju-se-yo","請正確棄置口罩","올바르게 正確地｜폐기하다 棄置｜-어 주세요 請"],
+["돌돌 끈으로 감기","dol-dol kkeu-neu-ro gam-gi","用繩捲起"],
+["종량제 봉투에 버리기","jong-nyang-je bong-tu-e beo-ri-gi","掉入指定垃圾袋"],
+["깨끗하게 손씻기","kkae-kkeu-ta-ge son-ssit-gi","洗乾淨雙手"],
+["본 제품은 공정거래위원회 고시 소비자 분쟁 해결 기준에 의거","bon je-pu-meun gong-jeong-geo-rae-wi-won-hoe go-si so-bi-ja bun-jaeng hae-gyeol gi-ju-ne ui-geo","本產品根據公平交易委員會公布嘅消費者糾紛解決基準","본 本｜-에 의거 根據，好正式"],
+["교환 또는 보상받을 수 있습니다","gyo-hwan tto-neun bo-sang-ba-deul su it-seum-ni-da","可以換貨或者獲得賠償","또는 或者｜보상받다 得到賠償"]]
+};
+for(const k in data){document.getElementById(k).innerHTML=data[k].map(x=>
+`<div class="card"><div class="ko">${x[0]}</div><div class="ro">${x[1]}</div><div class="zh">${x[2]}</div>${x[3]?`<div class="zh"><span class="tag">文法</span> ${x[3]}</div>`:''}</div>`).join('')}
+</script></body></html>
